@@ -113,14 +113,14 @@ window.PORTFOLIO_REPORTS = [
     ],
     charts: [
       {
-        src: 'chart_revenue_mix.png',
+        src: 'reports/cls-2026/chart_revenue_mix.png',
         alt: 'Celestica Revenue Trajectory by Segment 2023A–2030E',
         caption: 'Figure 1: Segment Revenue Mix — CCS Hyper-Growth vs. ATS Stability (2023A–2030E)',
         width: 2160,
         height: 1080
       },
       {
-        src: 'chart_fcf_inflection.png',
+        src: 'reports/cls-2026/chart_fcf_inflection.png',
         alt: 'Celestica Cash Flow Inflection EBITDA vs CapEx vs UFCF',
         caption: 'Figure 2: Cash Flow Inflection — Post-SBC EBITDA, CapEx & Unlevered FCF (2024A–2030E)',
         width: 2160,
@@ -128,9 +128,9 @@ window.PORTFOLIO_REPORTS = [
       }
     ],
     links: {
-      pdf: 'Celestica_CLS_Equity_Research_Report_2026.pdf',
+      pdf: 'reports/cls-2026/Celestica_CLS_Equity_Research_Report_2026.pdf',
       pdfLabel: 'Read Full Report (PDF)',
-      model: 'Celestica_CLS_DCF_Model_2026-v3.xlsx',
+      model: 'reports/cls-2026/Celestica_CLS_DCF_Model_2026-v3.xlsx',
       modelLabel: 'Download DCF Model (.xlsx)'
     },
     tags: [

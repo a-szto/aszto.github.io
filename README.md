@@ -8,7 +8,7 @@ Independent North American equity research initiation reports, segment-level DCF
 
 | Company | Ticker | Rating | Base Target | Implied Return | Deliverables |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Celestica Inc.** | TSX: CLS \| NYSE: CLS | **BUY** | $331.72 USD (C$470.88) | +43.0% (vs. 30D Avg) | [PDF Report](Celestica_CLS_Equity_Research_Report_2026.pdf) · [6-Tab Excel DCF](Celestica_CLS_DCF_Model_2026-v3.xlsx) |
+| **Celestica Inc.** | TSX: CLS \| NYSE: CLS | **BUY** | $331.72 USD (C$470.88) | +43.0% (vs. 30D Avg) | [PDF Report](reports/cls-2026/Celestica_CLS_Equity_Research_Report_2026.pdf) · [6-Tab Excel DCF](reports/cls-2026/Celestica_CLS_DCF_Model_2026-v3.xlsx) |
 | **Aritzia Inc.** | TSX: ATZ | **HOLD** | C$144.06 CAD (US$101.49) | -3.2% (vs. Spot) | [PDF Report](reports/atz-2026/Aritzia_ATZ_Equity_Research_Report_2026.pdf) · [6-Tab Retail DCF](reports/atz-2026/Aritzia_ATZ_DCF_Model_2026.xlsx) |
 
 ## Repository Structure
@@ -17,11 +17,12 @@ Independent North American equity research initiation reports, segment-level DCF
 .
 ├── index.html                                  # Main portfolio page (SEO + Open Graph + Lightbox)
 ├── h_szeto_resume.pdf                          # Resume (PDF)
-├── Celestica_CLS_Equity_Research_Report_2026.pdf
-├── Celestica_CLS_DCF_Model_2026-v3.xlsx
-├── chart_revenue_mix.png
-├── chart_fcf_inflection.png
 ├── reports/
+│   ├── cls-2026/
+│   │   ├── Celestica_CLS_Equity_Research_Report_2026.pdf
+│   │   ├── Celestica_CLS_DCF_Model_2026-v3.xlsx
+│   │   ├── chart_revenue_mix.png
+│   │   └── chart_fcf_inflection.png
 │   └── atz-2026/
 │       ├── Aritzia_ATZ_Equity_Research_Report_2026.pdf
 │       ├── Aritzia_ATZ_DCF_Model_2026.xlsx
