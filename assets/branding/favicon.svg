@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AS Monogram — Ho Hin (Adrian) Szeto">
+  <title>AS — Ho Hin (Adrian) Szeto</title>
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#1B365D"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="8.5" fill="none" stroke="#6B8CAE" stroke-width="1.5" stroke-opacity="0.55"/>
+  <text
+    x="32.3"
+    y="42"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="Georgia, 'Merriweather', 'Times New Roman', serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >AS</text>
+</svg>

@@ -3,542 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ho Hin (Adrian) Szeto | Equity Research & Financial Modeling Portfolio</title>
-  <meta name="description" content="Equity research initiation reports, dynamic DCF valuation models, and financial analyses by Ho Hin (Adrian) Szeto, B.B.A. Finance (UTSC), CFA Level I Passed." />
+  <title>Ho Hin (Adrian) Szeto | Equity Research &amp; Financial Modeling Portfolio</title>
+  <meta name="description" content="Independent equity research initiation reports, dynamic segment-level DCF valuation models, and financial analyses by Ho Hin (Adrian) Szeto, B.B.A. Finance (UTSC), CFA Level I Passed." />
+  <meta name="author" content="Ho Hin (Adrian) Szeto" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="canonical" href="https://a-szto.github.io/aszto.github.io/" />
+
+  <!-- Custom Institutional SVG Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg" />
+
+  <!-- Open Graph / LinkedIn Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adrian Szeto | Equity Research" />
+  <meta property="og:title" content="Ho Hin (Adrian) Szeto | Equity Research &amp; Financial Modeling Portfolio" />
+  <meta property="og:description" content="Independent North American equity research, 6-tab segment-level DCF valuation models, and scenario analyses. Featured Initiation: Celestica Inc. (TSX/NYSE: CLS) — BUY." />
+  <meta property="og:url" content="https://a-szto.github.io/aszto.github.io/" />
+  <meta property="og:image" content="https://a-szto.github.io/aszto.github.io/assets/branding/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ho Hin (Adrian) Szeto — Equity Research &amp; Financial Modeling Portfolio featuring Celestica Inc. (TSX/NYSE: CLS) BUY initiation" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ho Hin (Adrian) Szeto | Equity Research &amp; Financial Modeling Portfolio" />
+  <meta name="twitter:description" content="Independent North American equity research &amp; segment-level DCF valuation models. Featured: Celestica Inc. (TSX/NYSE: CLS) — BUY." />
+  <meta name="twitter:image" content="https://a-szto.github.io/aszto.github.io/assets/branding/og-preview.png" />
+
+  <!-- Fonts & Institutional Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --navy-dark: #1B365D;
-      --navy-med: #2C4D75;
-      --slate-accent: #6B8CAE;
-      --bg-page: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --bg-soft: #EEF3F8;
-      --text-main: #1E293B;
-      --text-muted: #475569;
-      --text-light: #64748B;
-      --border: #E2E8F0;
-      --buy-bg: #E6F4EA;
-      --buy-text: #1B5E20;
-      --radius: 10px;
-      --shadow: 0 4px 20px rgba(27, 54, 93, 0.06);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: var(--navy-dark);
-      text-decoration: none;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--navy-dark);
-      letter-spacing: -0.01em;
-    }
-
-    .brand span {
-      font-weight: 500;
-      color: var(--text-light);
-      font-size: 0.9rem;
-      margin-left: 0.35rem;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: var(--navy-dark);
-    }
-
-    .nav-cta {
-      background: var(--navy-dark);
-      color: #FFFFFF !important;
-      padding: 0.45rem 0.95rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: background 0.15s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--navy-med);
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #152C4E 0%, #1B365D 60%, #264873 100%);
-      color: #FFFFFF;
-      padding: 4.5rem 1.5rem 4rem;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
-
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #A3C1E0;
-      margin-bottom: 0.85rem;
-    }
-
-    .hero h1 {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      line-height: 1.2;
-      margin-bottom: 0.85rem;
-      font-weight: 700;
-    }
-
-    .hero-creds {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #DCE7F3;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero-sub {
-      max-width: 680px;
-      font-size: 1rem;
-      color: #CBD5E1;
-      margin-bottom: 2rem;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.7rem 1.3rem;
-      border-radius: 7px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #FFFFFF;
-      color: var(--navy-dark);
-    }
-
-    .btn-primary:hover {
-      background: #E8EEF5;
-    }
-
-    .btn-outline-light {
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.7);
-    }
-
-    .btn-navy {
-      background: var(--navy-dark);
-      color: #FFFFFF;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-med);
-    }
-
-    .btn-outline-navy {
-      border: 1px solid var(--navy-dark);
-      color: var(--navy-dark);
-      background: #FFFFFF;
-    }
-
-    .btn-outline-navy:hover {
-      background: var(--bg-soft);
-    }
-
-    /* Sections */
-    section {
-      padding: 4rem 1.5rem;
-    }
-
-    .section-header {
-      margin-bottom: 2rem;
-    }
-
-    .section-kicker {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--slate-accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .section-title {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: 1.65rem;
-      color: var(--navy-dark);
-    }
-
-    /* Featured Research Card */
-    .research-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .research-top {
-      background: var(--bg-soft);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .research-title-block h3 {
-      font-size: 1.35rem;
-      color: var(--navy-dark);
-      margin-bottom: 0.25rem;
-    }
-
-    .research-meta {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .rating-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--buy-bg);
-      color: var(--buy-text);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      border: 1px solid #C6E6CE;
-    }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--border);
-      background: #FFFFFF;
-    }
-
-    .kpi-item {
-      padding: 1.1rem 1.5rem;
-      border-right: 1px solid var(--border);
-    }
-
-    .kpi-item:last-child {
-      border-right: none;
-    }
-
-    .kpi-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-light);
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .kpi-value {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--navy-dark);
-    }
-
-    .kpi-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .research-body {
-      padding: 1.75rem;
-    }
-
-    .thesis-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 2rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .thesis-block h4 {
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--navy-med);
-      margin-bottom: 0.6rem;
-    }
-
-    .thesis-block p {
-      font-size: 0.95rem;
-      color: var(--text-main);
-      margin-bottom: 0.85rem;
-    }
-
-    .thesis-list {
-      list-style: none;
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    .thesis-list li {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      padding-left: 1.1rem;
-      position: relative;
-    }
-
-    .thesis-list li::before {
-      content: "▪";
-      color: var(--navy-dark);
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-
-    .thesis-list strong {
-      color: var(--text-main);
-    }
-
-    /* Charts Grid */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
-      margin: 1.5rem 0 1.75rem;
-    }
-
-    .chart-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem;
-      background: #FFFFFF;
-    }
-
-    .chart-box img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 4px;
-    }
-
-    .chart-caption {
-      font-size: 0.8rem;
-      color: var(--text-light);
-      text-align: center;
-      margin-top: 0.5rem;
-    }
-
-    .research-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .tool-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .tag {
-      background: var(--bg-soft);
-      color: var(--navy-dark);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 5px;
-    }
-
-    /* About & Skills */
-    .alt-bg {
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-
-    .bio-text p {
-      margin-bottom: 1rem;
-      color: var(--text-main);
-      font-size: 0.97rem;
-    }
-
-    .skills-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .skill-group {
-      margin-bottom: 1.25rem;
-    }
-
-    .skill-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .skill-group h4 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy-dark);
-      margin-bottom: 0.55rem;
-    }
-
-    /* Contact & Footer */
-    .contact-box {
-      background: var(--navy-dark);
-      color: #FFFFFF;
-      border-radius: var(--radius);
-      padding: 2.25rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .contact-box h3 {
-      font-family: 'Merriweather', Georgia, serif;
-      font-size: 1.4rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .contact-box p {
-      color: #CBD5E1;
-      font-size: 0.95rem;
-      max-width: 560px;
-    }
-
-    footer {
-      padding: 2rem 1.5rem 2.5rem;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-light);
-    }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      .kpi-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .kpi-item {
-        border-bottom: 1px solid var(--border);
-      }
-      .thesis-grid,
-      .charts-grid,
-      .two-col {
-        grid-template-columns: 1fr;
-      }
-      .brand span {
-        display: none;
-      }
-    }
-
-    @media (max-width: 560px) {
-      nav {
-        gap: 0.9rem;
-      }
-      nav a:not(.nav-cta) {
-        font-size: 0.84rem;
-      }
-      .kpi-strip {
-        grid-template-columns: 1fr;
-      }
-      .kpi-item {
-        border-right: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
 
   <!-- Navigation -->
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">Adrian Szeto <span>| Equity Research</span></a>
-      <nav>
+      <a href="#" class="brand" aria-label="Adrian Szeto — Equity Research Home">
+        <span class="brand-mark" aria-hidden="true">AS</span>
+        <span>Adrian Szeto <span class="brand-sub">| Equity Research</span></span>
+      </a>
+      <nav aria-label="Primary navigation">
         <a href="#research">Research</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -547,210 +53,206 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-eyebrow">Equity Research &amp; Financial Modeling Portfolio</div>
-      <h1>Ho Hin (Adrian) Szeto</h1>
-      <p class="hero-creds">B.B.A. Management &amp; Finance (UTSC) &nbsp;&bull;&nbsp; CFA Level I Passed &nbsp;&bull;&nbsp; Foundations in Financial Modeling</p>
-      <p class="hero-sub">
-        Building driver-based DCF models, institutional equity research reports, and data-driven financial analyses across North American equities.
-      </p>
-      <div class="btn-group">
-        <a href="#research" class="btn btn-primary">View Featured Research</a>
-        <a href="mailto:adr.szto@gmail.com" class="btn btn-outline-light">adr.szto@gmail.com</a>
-        <a href="https://www.linkedin.com/in/a-szto/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">LinkedIn Profile</a>
-        <a href="h_szto_resume.pdf" target="_blank" class="btn btn-outline-light">Download Resume (PDF)</a> 
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Research Section -->
-  <section id="research">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Featured Coverage</div>
-        <h2 class="section-title">Independent Equity Research &amp; Valuation Models</h2>
-      </div>
-
-      <!-- Project 1: Celestica Inc. -->
-      <article class="research-card">
-        <div class="research-top">
-          <div class="research-title-block">
-            <h3>Celestica Inc. (TSX: CLS &nbsp;|&nbsp; NYSE: CLS)</h3>
-            <div class="research-meta">Equity Research Initiation &nbsp;&bull;&nbsp; Technology Hardware &amp; AI Data Center Infrastructure &nbsp;&bull;&nbsp; Nov 2026</div>
-          </div>
-          <div class="rating-pill">
-            <span>BUY</span>
-            <span>&bull;</span>
-            <span>Target: $331.72 USD (C$470.88)</span>
-          </div>
-        </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-item">
-            <div class="kpi-label">Reference Price (30D Avg)</div>
-            <div class="kpi-value">$231.98 USD</div>
-            <div class="kpi-sub">C$329.30 &bull; Filters short-term noise</div>
-          </div>
-          <div class="kpi-item">
-            <div class="kpi-label">Implied Upside</div>
-            <div class="kpi-value" style="color: #1B5E20;">+43.0%</div>
-            <div class="kpi-sub">50/50 Perp. Growth &amp; Exit Multiple</div>
-          </div>
-          <div class="kpi-item">
-            <div class="kpi-label">2027E Guidance Anchor</div>
-            <div class="kpi-value">$40.0B Rev</div>
-            <div class="kpi-sub">9.0% Adj. EBIT Margin &bull; $21.50 EPS</div>
-          </div>
-          <div class="kpi-item">
-            <div class="kpi-label">2030E FCF Inflection</div>
-            <div class="kpi-value">$3.49B UFCF</div>
-            <div class="kpi-sub">Post-$1.75B 2027E CapEx trough</div>
-          </div>
-        </div>
-
-        <div class="research-body">
-          <div class="thesis-grid">
-            <div class="thesis-block">
-              <h4>Executive Investment Thesis</h4>
-              <p>
-                Celestica has structurally re-rated from a cyclical contract manufacturer into a design-led infrastructure partner for hyperscale AI data centers—anchored by its Hardware Platform Solutions (HPS) 800G/1.6T networking switches and custom AI racks.
-              </p>
-              <p>
-                While the market has penalized near-term cash absorption from its $1.5B&ndash;$2.0B 2027 CapEx ramp and working capital build, a $3.17B net cash balance sheet self-funds the expansion ahead of a $3.49B unlevered free cash flow inflection by 2030E. At 10.8x 2027E EPS (vs. 14.5x peer median), CLS offers an asymmetric risk/reward setup.
-              </p>
-            </div>
-            <div class="thesis-block">
-              <h4>Model Architecture &amp; Rigor</h4>
-              <ul class="thesis-list">
-                <li><strong>Segment-Level Build:</strong> Separate CCS and ATS revenue &amp; margin trajectories (2023A&ndash;2030E).</li>
-                <li><strong>Conservative Cash Basis:</strong> Explicitly deducts Stock-Based Compensation from Non-GAAP EBIT.</li>
-                <li><strong>Working Capital &amp; CapEx Trough:</strong> Models the -$490M 2027E UFCF trough before normalization.</li>
-                <li><strong>Dynamic Controls:</strong> Interactive Bull/Base/Bear scenarios and 30D/90D/YTD/Spot reference price toggle.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="charts-grid">
-            <div class="chart-box">
-              <img src="chart_revenue_mix.png" alt="Celestica Revenue Trajectory by Segment 2023A-2030E" />
-              <div class="chart-caption">Figure 1: Segment Revenue Mix &mdash; CCS Hyper-Growth vs. ATS Stability (2023A&ndash;2030E)</div>
-            </div>
-            <div class="chart-box">
-              <img src="chart_fcf_inflection.png" alt="Celestica Cash Flow Inflection EBITDA vs CapEx vs UFCF" />
-              <div class="chart-caption">Figure 2: Cash Flow Inflection &mdash; Post-SBC EBITDA, CapEx &amp; Unlevered FCF (2024A&ndash;2030E)</div>
-            </div>
-          </div>
-
-          <div class="research-actions">
-            <div class="btn-group">
-              <a href="Celestica_CLS_Equity_Research_Report_2026.pdf" target="_blank" class="btn btn-navy">Read Full Report (PDF)</a>
-              <a href="Celestica_CLS_DCF_Model_2026-v3.xlsx" download class="btn btn-outline-navy">Download DCF Model (.xlsx)</a>
-            </div>
-            <div class="tool-tags">
-              <span class="tag">6-Tab Excel DCF</span>
-              <span class="tag">WACC &amp; Sensitivities</span>
-              <span class="tag">EMS Peer Comps</span>
-              <span class="tag">Python Charts</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!--
-        TO ADD A FUTURE REPORT:
-        Duplicate the <article class="research-card">...</article> block above,
-        add style="margin-top: 2rem;" on the new <article>, and update the text, charts, and file links.
-      -->
-    </div>
-  </section>
-
-  <!-- About & Skills Section -->
-  <section id="about" class="alt-bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-kicker">Background &amp; Capabilities</div>
-        <h2 class="section-title">About Me &amp; Technical Stack</h2>
-      </div>
-
-      <div class="two-col">
-        <div class="bio-text">
-          <p>
-            I am a University of Toronto Scarborough (UTSC) B.B.A. graduate (high distinction) in Management &amp; Finance and Minor in Economics who has passed the CFA Level I exam.
-          </p>
-          <p>
-            My work focuses on fundamental equity valuation, segment-level financial modeling, and dissecting cash-flow inflections across North American public markets. Fluent in Cantonese and Mandarin, I pair traditional bottom-up research (DCF, trading comparables, scenario analysis) with quantitative tools&mdash;including Advanced Excel/VBA, Python, SQL, Power BI, Bloomberg, and FactSet&mdash;to translate filings into clear, actionable investment theses.
-          </p>
-          <p>
-            Based in Toronto, ON, I am focused on entry-level opportunities in Equity Research, Investment &amp; Portfolio Analysis, Corporate Finance, Valuations, and Wealth Management.
-          </p>
-        </div>
-
-        <div class="skills-card">
-          <div class="skill-group">
-            <h4>Valuation &amp; Research</h4>
-            <div class="tool-tags">
-              <span class="tag">3-Statement Modeling</span>
-              <span class="tag">Segment-Level DCF</span>
-              <span class="tag">Trading Comparables</span>
-              <span class="tag">Scenario &amp; Sensitivity Analysis</span>
-              <span class="tag">Equity Research Writing</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4>Technical &amp; Market Data Tools</h4>
-            <div class="tool-tags">
-              <span class="tag">Advanced Excel &amp; VBA</span>
-              <span class="tag">Python (pandas)</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">Bloomberg</span>
-              <span class="tag">FactSet</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h4>Credentials &amp; Languages</h4>
-            <div class="tool-tags">
-              <span class="tag">CFA Level I Passed</span>
-              <span class="tag">Financial Modeling Certificate</span>
-              <span class="tag">Cantonese (Fluent)</span>
-              <span class="tag">Mandarin (Fluent)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <div>
-          <h3>Let&rsquo;s Connect</h3>
-          <p>
-            Open to entry-level Equity Research, Valuation, Investment Analyst, and Corporate Finance opportunities in Toronto / GTA, Vancouver, and remote across Canada. Full Excel models are available for review upon request.
-          </p>
-        </div>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Equity Research &amp; Financial Modeling Portfolio</div>
+        <h1>Ho Hin (Adrian) Szeto</h1>
+        <p class="hero-creds">B.B.A. Management &amp; Finance (UTSC) &nbsp;&bull;&nbsp; CFA Level I Passed &nbsp;&bull;&nbsp; FMI Foundations in Financial Modeling</p>
+        <p class="hero-sub">
+          Building driver-based DCF models, institutional equity research reports, and data-driven financial analyses across North American equities.
+        </p>
         <div class="btn-group">
-          <a href="mailto:adr.szto@gmail.com" class="btn btn-primary">Email Me</a>
-          <a href="https://www.linkedin.com/in/a-szto/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Connect on LinkedIn</a>
+          <a href="#research" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>View Featured Research</span>
+          </a>
+          <a href="h_szeto_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Download Resume (PDF)</span>
+          </a>
+          <a href="mailto:adr.szto@gmail.com" class="btn btn-outline-light">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>adr.szto@gmail.com</span>
+          </a>
+          <a href="https://github.com/a-szto" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Featured Research & Coverage Section -->
+    <section id="research">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Featured Coverage</div>
+          <h2 class="section-title">Independent Equity Research &amp; Valuation Models</h2>
+          <p class="section-desc">
+            Click any chart to inspect at full resolution, or toggle Bull / Base / Bear scenarios to review model sensitivity directly.
+          </p>
+        </div>
+
+        <!-- Scalable Coverage Universe Summary Table -->
+        <div class="coverage-panel" aria-label="Coverage Universe Summary">
+          <div class="coverage-header">
+            <h3 class="coverage-heading">Coverage Universe</h3>
+            <div class="filter-group" id="coverage-filters" role="group" aria-label="Filter coverage by exchange"></div>
+          </div>
+          <div class="coverage-table-wrap">
+            <table class="coverage-table">
+              <thead>
+                <tr>
+                  <th scope="col">Company</th>
+                  <th scope="col">Ticker</th>
+                  <th scope="col">Sector</th>
+                  <th scope="col">Rating</th>
+                  <th scope="col">Base Target</th>
+                  <th scope="col">Upside</th>
+                  <th scope="col">Published</th>
+                </tr>
+              </thead>
+              <tbody id="coverage-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Rendered Research Cards Container -->
+        <div class="research-list" id="research-list"></div>
+
+        <!-- Graceful fallback if JavaScript is disabled -->
+        <noscript>
+          <article class="research-card">
+            <div class="research-top">
+              <div class="research-title-block">
+                <h3>Celestica Inc. (TSX: CLS | NYSE: CLS)</h3>
+                <div class="research-meta">Equity Research Initiation &bull; Technology Hardware &amp; AI Data Center Infrastructure &bull; Nov 2026</div>
+              </div>
+              <div class="rating-pill rating-pill--buy">BUY &bull; Target: $331.72 USD (C$470.88)</div>
+            </div>
+            <div class="research-body">
+              <p>Enable JavaScript for interactive Bull/Base/Bear scenario switching and full-resolution chart zoom, or access the deliverables directly below:</p>
+              <div class="research-actions">
+                <div class="btn-group">
+                  <a href="Celestica_CLS_Equity_Research_Report_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-navy">Read Full Report (PDF)</a>
+                  <a href="Celestica_CLS_DCF_Model_2026-v3.xlsx" download class="btn btn-outline-navy">Download DCF Model (.xlsx)</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about" class="alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Background &amp; Capabilities</div>
+          <h2 class="section-title">About Me &amp; Technical Stack</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="bio-text">
+            <p>
+              I am a University of Toronto Scarborough (UTSC) B.B.A. graduate (High Distinction, CGPA 3.62/4.00, Dean&rsquo;s List 2023&ndash;2025) in Management &amp; Finance with a Minor in Economics who has passed the CFA Level I exam and placed third in the UTSC Annual Trading Competition (2024).
+            </p>
+            <p>
+              My work focuses on fundamental equity valuation, segment-level financial modeling, and dissecting cash-flow inflections across North American public markets. Fluent in Cantonese and Mandarin, I pair traditional bottom-up research (DCF, trading comparables, scenario analysis) with quantitative tools&mdash;including Advanced Excel/VBA, Python, SQL, Power BI, Bloomberg, and FactSet&mdash;to translate filings into clear, actionable investment theses.
+            </p>
+            <p>
+              Based in Toronto, ON, I am focused on entry-level opportunities in Equity Research, Investment &amp; Portfolio Analysis, Corporate Finance, Valuations, and Wealth Management.
+            </p>
+          </div>
+
+          <div class="skills-card">
+            <div class="skill-group">
+              <h4>Valuation &amp; Research</h4>
+              <div class="tool-tags">
+                <span class="tag">3-Statement Modeling</span>
+                <span class="tag">Segment-Level DCF</span>
+                <span class="tag">Trading Comparables</span>
+                <span class="tag">Scenario &amp; Sensitivity Analysis</span>
+                <span class="tag">Equity Research Writing</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h4>Technical &amp; Market Data Tools</h4>
+              <div class="tool-tags">
+                <span class="tag">Advanced Excel &amp; VBA</span>
+                <span class="tag">Python (pandas)</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">Bloomberg</span>
+                <span class="tag">FactSet</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <h4>Credentials &amp; Languages</h4>
+              <div class="tool-tags">
+                <span class="tag">CFA Level I Passed</span>
+                <span class="tag">FMI Foundations Certificate</span>
+                <span class="tag">Cantonese (Fluent)</span>
+                <span class="tag">Mandarin (Fluent)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h3>Let&rsquo;s Connect</h3>
+            <p>
+              Open to entry-level Equity Research, Valuation, Investment Analyst, and Corporate Finance opportunities in Toronto / GTA, Vancouver, and remote across Canada. Full Excel models are downloadable above, and I&rsquo;m always glad to walk through assumptions live.
+            </p>
+          </div>
+          <div class="btn-group">
+            <a href="mailto:adr.szto@gmail.com" class="btn btn-primary">Email Me</a>
+            <a href="https://www.linkedin.com/in/a-szto/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Connect on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
       <p>&copy; 2026 Ho Hin (Adrian) Szeto &nbsp;&bull;&nbsp; Toronto, ON</p>
-      <p style="margin-top: 0.35rem;">
+      <p class="footer-disclaimer">
         Disclaimer: All research reports and valuation models published on this site are prepared for educational and portfolio demonstration purposes only and do not constitute investment advice.
       </p>
     </div>
   </footer>
 
+  <!-- Accessible Click-to-Zoom Chart Lightbox -->
+  <dialog id="chart-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-header">
+        <div>
+          <div class="lightbox-title" id="lightbox-title"></div>
+          <div class="lightbox-counter" id="lightbox-counter"></div>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close expanded chart">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous chart">&#8249;</button>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next chart">&#8250;</button>
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/reports.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
