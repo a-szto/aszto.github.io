@@ -8,8 +8,8 @@ Independent North American equity research initiation reports, segment-level DCF
 
 | Company | Ticker | Rating | Base Target | Implied Return | Deliverables |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Celestica Inc.** | TSX: CLS \| NYSE: CLS | **BUY** | $331.72 USD (C$470.88) | +43.0% (vs. 30D Avg) | [PDF Report](reports/cls-2026/Celestica_CLS_Equity_Research_Report_2026.pdf) · [6-Tab Excel DCF](reports/cls-2026/Celestica_CLS_DCF_Model_2026-v3.xlsx) |
-| **Aritzia Inc.** | TSX: ATZ | **HOLD** | C$144.06 CAD (US$101.49) | -3.2% (vs. Spot) | [PDF Report](reports/atz-2026/Aritzia_ATZ_Equity_Research_Report_2026.pdf) · [6-Tab Retail DCF](reports/atz-2026/Aritzia_ATZ_DCF_Model_2026.xlsx) |
+| **Celestica Inc.** | TSX: CLS \| NYSE: CLS | **BUY** | $332.33 USD (C$464.56) | +40.6% (vs. Nov 4) | [PDF Report](reports/cls-2026/Celestica_CLS_Equity_Research_Report_2026.pdf) · [6-Tab Excel DCF](reports/cls-2026/Celestica_CLS_DCF_Model_2026-v3.xlsx) |
+| **Aritzia Inc.** | TSX: ATZ | **HOLD** | C$142.61 CAD (US$100.03) | -8.5% (vs. Nov 12) | [PDF Report](reports/atz-2026/Aritzia_ATZ_Equity_Research_Report_2026.pdf) · [6-Tab Retail DCF](reports/atz-2026/Aritzia_ATZ_DCF_Model_2026.xlsx) |
 | **Cameco Corporation** | TSX: CCO \| NYSE: CCJ | **BUY** | C$103.91 CAD (US$72.45) | +24.9% (vs. Nov 20) | [PDF Report](reports/cco-2026/Cameco_CCO_Equity_Research_Report_2026.pdf) · [6-Tab SOTP / DCF](reports/cco-2026/Cameco_CCO_DCF_Model_2026.xlsx) |
 
 ## Quantitative & Data Projects
