@@ -262,5 +262,129 @@ window.PORTFOLIO_REPORTS = [
       'Gross Margin Recovery',
       'Apparel Peer Comps'
     ]
+  },
+  {
+    id: 'cco-2026',
+    company: 'Cameco Corporation',
+    ticker: 'CCO',
+    exchanges: ['TSX', 'NYSE'],
+    tickerDisplay: 'TSX: CCO | NYSE: CCJ',
+    reportType: 'Equity Research Initiation',
+    sector: 'Energy & Nuclear Fuel Cycle (Uranium, Conversion & Westinghouse JV)',
+    shortSector: 'Nuclear / Uranium Cycle',
+    date: 'Nov 20, 2026',
+    rating: 'BUY',
+    ratingTone: 'buy',
+    previewHook: '3-segment SOTP (Uranium Mining, Fuel Services & Westinghouse 49% JV) trading at 15.7x 2027E look-through EBITDA amid record US$98/lb LT uranium.',
+    referencePrice: {
+      label: 'Spot Price (TSX: CCO)',
+      value: 'C$83.18 CAD',
+      sub: 'US$58.00 NYSE • Nov 20, 2026 Close'
+    },
+    valuationRange: {
+      currency: 'CAD',
+      symbol: 'C$',
+      ref: 83.18,
+      bear: 42.08,
+      base: 103.91,
+      bull: 160.73
+    },
+    defaultScenario: 'base',
+    scenarios: {
+      bear: {
+        label: 'Bear',
+        pillLabel: 'BEAR CASE',
+        pillTone: 'bear',
+        targetDisplay: 'C$42.08 CAD (US$29.34)',
+        upside: '-49.4%',
+        upsideTone: 'negative',
+        upsideSub: 'US$75/lb U3O8 • 10.5x/13.0x Exit • WEC US$9.6B EV',
+        note: 'Uranium softens to mid-$70s contract floors; U.S. AP1000 agreements stall; 2031E Look-Thru EBITDA C$2.74B.'
+      },
+      base: {
+        label: 'Base',
+        pillLabel: 'BUY',
+        pillTone: 'buy',
+        targetDisplay: 'C$103.91 CAD (US$72.45)',
+        upside: '+24.9%',
+        upsideTone: 'positive',
+        upsideSub: '50/50 SOTP Blend • Perp C$94.39 & Exit C$113.44',
+        note: 'Legacy contracts roll off to US$105/lb (+1.4%/yr vs $98 LT); WEC 49% hits US$950M EBITDA (US$19.8B 100% EV).'
+      },
+      bull: {
+        label: 'Bull',
+        pillLabel: 'BULL CASE',
+        pillTone: 'bull',
+        targetDisplay: 'C$160.73 CAD (US$112.07)',
+        upside: '+93.2%',
+        upsideTone: 'positive',
+        upsideSub: 'US$125/lb U3O8 • 15.0x/19.0x Exit • WEC US$29.0B EV',
+        note: 'Structural deficit captures $75–$160 collar midpoint; full U.S.–Korea 6x AP1000 & Westinghouse IPO re-rating.'
+      }
+    },
+    extraKpis: [
+      {
+        label: 'LT U₃O₈ Benchmark',
+        value: 'US$98.00/lb',
+        sub: '30-Yr High • +US$10/lb = +C$9.53/sh'
+      },
+      {
+        label: '2031E Look-Thru Engine',
+        value: 'C$4.78B EBITDA',
+        sub: 'C$3.04B UFCF • WEC 49% Eq. C$26.33/sh'
+      }
+    ],
+    thesisParagraphs: [
+      'Cameco shares have pulled back 54% from January 2026 highs to fresh 52-week lows (C$83.06 / US$57.87) following Q3’s extended Key Lake maintenance shutdown and a broad AI-power sell-off—even as the industry Long-Term U₃O₈ contract price hit a 30-year record of US$98.00/lb (TradeTech US$99/lb) and 49%-owned Westinghouse submitted a confidential SEC Form S-1 IPO filing.',
+      'Raw IFRS screens (~47x EV/EBITDA) misprice CCO by omitting equity-accounted Westinghouse EBITDA and legacy contract caps (US$66.50/lb 2026E vs. US$98/lb market). Modeling Uranium Mining (C$74.28/sh), Fuel Services (C$11.50/sh), and Westinghouse 49% Equity (C$26.33/sh net of 49% non-recourse debt) separately reveals a 15.7x 2027E look-through multiple and a C$103.91 BUY target (+24.9% base; +93.2% bull).'
+    ],
+    rigorHeading: '3-Segment SOTP Architecture & Sensitivity Rigor',
+    rigorPoints: [
+      {
+        lead: 'Separate 3-Segment Build:',
+        text: 'Models Uranium Mining (incl. 40% JV Inkai dividends), Fuel Services (UF₆/CANDU), and Westinghouse 49% JV independently (2024A–2031E).'
+      },
+      {
+        lead: '2-Way U₃O₈ Price vs. WACC Matrix:',
+        text: '686-formula Excel workbook features live closed-form 2-way sensitivity across US$75–$135/lb realized U₃O₈ and 8.17%–10.17% CAD WACC.'
+      },
+      {
+        lead: 'Zero Double-Counting Discipline:',
+        text: 'Explicitly deducts after-tax Corporate & SBC PV (-C$7.85/sh) and 49% of Westinghouse’s US$3.5B non-recourse term loan (-C$2,460M).'
+      },
+      {
+        lead: 'Westinghouse IPO Optionality:',
+        text: 'Includes a secondary 2-way sensitivity quantifying Westinghouse exit multiple re-rating (12.5x–20.5x) toward BWX Technologies.'
+      }
+    ],
+    charts: [
+      {
+        src: 'reports/cco-2026/chart_segment_ebitda.png',
+        alt: 'Cameco 3-Segment Look-Through Adjusted EBITDA Build and Realized Uranium Price Trajectory 2024A–2031E',
+        caption: 'Figure 1: 3-Segment Look-Through Adjusted EBITDA Build (Uranium Mining, Fuel Services, Westinghouse 49% JV) & Realized U₃O₈ Price (2024A–2031E)',
+        width: 2160,
+        height: 1080
+      },
+      {
+        src: 'reports/cco-2026/chart_valuation_sensitivity.png',
+        alt: 'Cameco 3-Segment SOTP Valuation Bridge and 2-Way Realized Uranium Price vs WACC Sensitivity Heatmap',
+        caption: 'Figure 2: 3-Segment SOTP Valuation Bridge (C$/sh) & 2-Way Sensitivity Heatmap — Realized Uranium Price (US$/lb) vs. CAD WACC',
+        width: 2160,
+        height: 1080
+      }
+    ],
+    links: {
+      pdf: 'reports/cco-2026/Cameco_CCO_Equity_Research_Report_2026.pdf',
+      pdfLabel: 'Read Full Report (PDF)',
+      model: 'reports/cco-2026/Cameco_CCO_DCF_Model_2026.xlsx',
+      modelLabel: 'Download SOTP / DCF Model (.xlsx)'
+    },
+    tags: [
+      '6-Tab SOTP DCF',
+      '3-Segment & JV Build',
+      'U₃O₈ vs. WACC Matrix',
+      'Nuclear Peer Comps'
+    ]
   }
 ];
+
