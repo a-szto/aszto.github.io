@@ -1,15 +1,22 @@
 /**
  * Portfolio Interactivity:
- *  1. Renders Coverage Universe summary table + exchange filters from PORTFOLIO_REPORTS
- *  2. Renders scalable equity research cards with Bull / Base / Bear scenario switcher
- *  3. Powers click-to-zoom accessible <dialog> chart lightbox with keyboard navigation
+ *  1. Renders Coverage Universe summary table, Quick-Glance Preview Cards,
+ *     exchange filter pills, and Table / Preview Cards view toggle from PORTFOLIO_REPORTS
+ *  2. Renders scalable equity research cards with Bear / Base / Bull scenario switcher
+ *     and proportional institutional Valuation Range Bar (mini football field)
+ *  3. Powers click-to-zoom accessible <dialog> chart lightbox with interactive zoom
+ *     controls, click-to-zoom toggle, PNG download, thumbnail filmstrip, keyboard & swipe nav
  */
 (function () {
   'use strict';
 
   const reports = Array.isArray(window.PORTFOLIO_REPORTS) ? window.PORTFOLIO_REPORTS : [];
   const coverageBody = document.getElementById('coverage-table-body');
+  const coverageTableWrap = document.getElementById('coverage-table-wrap');
+  const coverageCardsWrap = document.getElementById('coverage-cards-wrap');
+  const coverageCardsGrid = document.getElementById('coverage-cards-grid');
   const filterGroup = document.getElementById('coverage-filters');
+  const viewToggle = document.getElementById('coverage-view-toggle');
   const researchList = document.getElementById('research-list');
 
   // Inline SVG icons (clean, crisp 16x16 institutional strokes)
@@ -20,17 +27,116 @@
   };
 
   let activeFilter = 'ALL';
-  let galleryItems = [];
+  let activeView = 'table';
+  let reportGalleries = {};
+  let activeGallery = [];
   let activeGalleryIndex = 0;
   let lastTriggerEl = null;
 
+  // Lightbox zoom state
+  const ZOOM_MIN = 100;
+  const ZOOM_MAX = 250;
+  const ZOOM_STEP = 25;
+  const ZOOM_CLICK_TARGET = 165;
+  const ZOOM_CYCLE = [100, 150, 200];
+  let zoomLevel = 100;
+  let baseFitWidth = 0;
+
   function escapeHtml(str) {
-    return String(str)
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function extractFirstSentence(text) {
+    const clean = String(text || '').trim();
+    if (!clean) return '';
+    const match = clean.match(/^.+?[.!?](?=\s+[A-Z0-9"'\u201C]|$)/);
+    return match ? match[0] : clean;
+  }
+
+  function parsePriceNumber(str) {
+    if (typeof str === 'number' && Number.isFinite(str)) return str;
+    const match = String(str || '').match(/[\d,]+(?:\.\d+)?/);
+    if (!match) return NaN;
+    const num = parseFloat(match[0].replace(/,/g, ''));
+    return Number.isFinite(num) ? num : NaN;
+  }
+
+  function detectCurrency(report) {
+    if (report.valuationRange && report.valuationRange.currency) {
+      return String(report.valuationRange.currency).toUpperCase();
+    }
+    const base = report.scenarios && report.scenarios[report.defaultScenario || 'base'];
+    const sample = `${(report.referencePrice && report.referencePrice.value) || ''} ${(base && base.targetDisplay) || ''}`;
+    const trimmed = sample.trim();
+    if (/^(?:C\$|CA\$|CAD\b)/i.test(trimmed)) return 'CAD';
+    const cadIdx = trimmed.search(/\bCAD\b|C\$/i);
+    const usdIdx = trimmed.search(/\bUSD\b/i);
+    if (cadIdx !== -1 && (usdIdx === -1 || cadIdx < usdIdx)) return 'CAD';
+    return 'USD';
+  }
+
+  function formatCurrency(val, currency) {
+    if (!Number.isFinite(val)) return '—';
+    const prefix = currency === 'CAD' ? 'C$' : '$';
+    return `${prefix}${val.toFixed(2)}`;
+  }
+
+  function parseValuationRange(report) {
+    const scenarios = report.scenarios || {};
+    if (!scenarios.bear || !scenarios.base || !scenarios.bull) return null;
+
+    const vr = report.valuationRange || {};
+    const currency = detectCurrency(report);
+    const bear = Number.isFinite(vr.bear) ? vr.bear : parsePriceNumber(scenarios.bear.targetDisplay);
+    const base = Number.isFinite(vr.base) ? vr.base : parsePriceNumber(scenarios.base.targetDisplay);
+    const bull = Number.isFinite(vr.bull) ? vr.bull : parsePriceNumber(scenarios.bull.targetDisplay);
+    const ref = Number.isFinite(vr.ref)
+      ? vr.ref
+      : parsePriceNumber(report.referencePrice && report.referencePrice.value);
+
+    if (!Number.isFinite(bear) || !Number.isFinite(base) || !Number.isFinite(bull)) {
+      return null;
+    }
+
+    const vals = [bear, base, bull];
+    if (Number.isFinite(ref)) vals.push(ref);
+
+    const minVal = Math.min(...vals);
+    const maxVal = Math.max(...vals);
+    const span = Math.max(maxVal - minVal, 1);
+    const pad = span * 0.12;
+    const domainMin = Math.max(0, minVal - pad);
+    const domainMax = maxVal + pad;
+    const domainSpan = Math.max(domainMax - domainMin, 1);
+
+    const toPct = (v) => Math.min(96, Math.max(4, ((v - domainMin) / domainSpan) * 100));
+
+    const bearPct = toPct(bear);
+    const basePct = toPct(base);
+    const bullPct = toPct(bull);
+    const refPct = Number.isFinite(ref) ? toPct(ref) : null;
+    const fillLeft = Math.min(bearPct, bullPct);
+    const fillWidth = Math.max(2, Math.abs(bullPct - bearPct));
+
+    return {
+      currency,
+      bear,
+      base,
+      bull,
+      ref: Number.isFinite(ref) ? ref : null,
+      bearPct,
+      basePct,
+      bullPct,
+      refPct,
+      refTagPct: refPct !== null ? Math.min(86, Math.max(14, refPct)) : null,
+      fillLeft,
+      fillWidth
+    };
   }
 
   function getFilteredReports() {
@@ -53,6 +159,30 @@
       .join('');
   }
 
+  function applyViewMode(view) {
+    activeView = view === 'cards' ? 'cards' : 'table';
+
+    if (viewToggle) {
+      viewToggle.querySelectorAll('.view-toggle-btn').forEach((btn) => {
+        const isActive = btn.dataset.view === activeView;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+    }
+
+    if (coverageTableWrap) {
+      const showTable = activeView === 'table';
+      coverageTableWrap.hidden = !showTable;
+      coverageTableWrap.classList.toggle('is-visible', showTable);
+    }
+
+    if (coverageCardsWrap) {
+      const showCards = activeView === 'cards';
+      coverageCardsWrap.hidden = !showCards;
+      coverageCardsWrap.classList.toggle('is-visible', showCards);
+    }
+  }
+
   function renderCoverageTable(items) {
     if (!coverageBody) return;
     if (!items.length) {
@@ -67,7 +197,7 @@
         return `
           <tr>
             <td>
-              <a href="#report-${escapeHtml(r.id)}" class="coverage-link">
+              <a href="#report-${escapeHtml(r.id)}" class="coverage-link" data-jump-report="${escapeHtml(r.id)}">
                 <strong>${escapeHtml(r.company)}</strong>
               </a>
             </td>
@@ -83,29 +213,156 @@
       .join('');
   }
 
+  function renderPreviewCards(items) {
+    if (!coverageCardsGrid) return;
+    if (!items.length) {
+      coverageCardsGrid.innerHTML = '<div class="preview-empty">No reports match this exchange filter.</div>';
+      return;
+    }
+
+    coverageCardsGrid.innerHTML = items
+      .map((r) => {
+        const base = r.scenarios[r.defaultScenario || 'base'];
+        const upsideToneClass = base.upsideTone === 'negative' ? 'preview-metric-value--neg' : 'preview-metric-value--pos';
+        const hook = r.previewHook || extractFirstSentence((r.thesisParagraphs && r.thesisParagraphs[0]) || '');
+        const pdfLink =
+          r.links && r.links.pdf
+            ? `<a href="${escapeHtml(r.links.pdf)}" target="_blank" rel="noopener noreferrer" class="preview-action" aria-label="Read ${escapeHtml(r.company)} PDF report">PDF</a>`
+            : '';
+        const modelLink =
+          r.links && r.links.model
+            ? `<a href="${escapeHtml(r.links.model)}" download class="preview-action" aria-label="Download ${escapeHtml(r.company)} Excel model">.xlsx</a>`
+            : '';
+
+        return `
+          <article class="preview-card">
+            <div class="preview-card-top">
+              <span class="ticker-badge">${escapeHtml(r.tickerDisplay)}</span>
+              <span class="rating-badge rating-badge--${escapeHtml(r.ratingTone || 'buy')}">${escapeHtml(r.rating)}</span>
+            </div>
+            <div class="preview-card-identity">
+              <h4>${escapeHtml(r.company)}</h4>
+              <div class="preview-card-sector">${escapeHtml(r.shortSector || r.sector)} &bull; ${escapeHtml(r.date)}</div>
+            </div>
+            <div class="preview-card-metrics">
+              <div>
+                <div class="preview-metric-label">Base Target</div>
+                <div class="preview-metric-value">${escapeHtml(base.targetDisplay)}</div>
+              </div>
+              <div>
+                <div class="preview-metric-label">Implied Upside</div>
+                <div class="preview-metric-value ${upsideToneClass}">${escapeHtml(base.upside)}</div>
+              </div>
+            </div>
+            ${hook ? `<p class="preview-card-hook">${escapeHtml(hook)}</p>` : ''}
+            <div class="preview-card-actions">
+              <a href="#report-${escapeHtml(r.id)}" class="preview-action preview-action--primary" data-jump-report="${escapeHtml(r.id)}">Jump to Full Analysis &darr;</a>
+              <div class="preview-action-files">
+                ${pdfLink}
+                ${modelLink}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function buildValuationRangeHtml(r, activeKey) {
+    const vr = parseValuationRange(r);
+    if (!vr) return '';
+
+    const activeScenario = r.scenarios[activeKey] || r.scenarios.base;
+    const activePrice = vr[activeKey];
+    const nodes = [
+      { key: 'bear', pct: vr.bearPct, val: vr.bear, label: r.scenarios.bear.label, tone: r.scenarios.bear.pillTone || 'bear' },
+      { key: 'base', pct: vr.basePct, val: vr.base, label: r.scenarios.base.label, tone: r.scenarios.base.pillTone || 'buy' },
+      { key: 'bull', pct: vr.bullPct, val: vr.bull, label: r.scenarios.bull.label, tone: r.scenarios.bull.pillTone || 'bull' }
+    ];
+
+    const refChipHtml =
+      vr.ref !== null
+        ? `<span class="vrange-ref-chip">Ref: ${escapeHtml(formatCurrency(vr.ref, vr.currency))}</span>`
+        : '';
+
+    const refTrackHtml =
+      vr.refPct !== null
+        ? `
+          <span class="vrange-ref-tag" style="left:${vr.refTagPct.toFixed(2)}%;">Ref ${escapeHtml(formatCurrency(vr.ref, vr.currency))}</span>
+        `
+        : '';
+
+    const refMarkerHtml =
+      vr.refPct !== null
+        ? `<span class="vrange-ref-marker" style="left:${vr.refPct.toFixed(2)}%;" title="Reference Price: ${escapeHtml(formatCurrency(vr.ref, vr.currency))}" aria-hidden="true"></span>`
+        : '';
+
+    return `
+      <div class="valuation-range" data-field="valuation-range" data-active-tone="${escapeHtml(activeScenario.pillTone || 'buy')}" aria-label="Valuation target range in ${escapeHtml(vr.currency)}">
+        <div class="vrange-header">
+          <span class="vrange-title">Valuation Range (${escapeHtml(vr.currency)})</span>
+          <div class="vrange-meta">
+            ${refChipHtml}
+            <span class="vrange-active-chip" data-field="vrange-active">${escapeHtml(activeScenario.label)}: ${escapeHtml(formatCurrency(activePrice, vr.currency))}</span>
+          </div>
+        </div>
+        <div class="vrange-canvas">
+          ${refTrackHtml}
+          <div class="vrange-track">
+            <span class="vrange-fill" style="left:${vr.fillLeft.toFixed(2)}%;width:${vr.fillWidth.toFixed(2)}%;"></span>
+            ${refMarkerHtml}
+            ${nodes
+              .map((n) => {
+                const isActive = n.key === activeKey;
+                return `<button type="button" class="vrange-node vrange-node--${escapeHtml(n.tone)}${isActive ? ' is-active' : ''}" style="left:${n.pct.toFixed(2)}%;" data-report-id="${escapeHtml(r.id)}" data-scenario="${escapeHtml(n.key)}" aria-pressed="${isActive}" aria-label="Select ${escapeHtml(n.label)} case target ${escapeHtml(formatCurrency(n.val, vr.currency))}" title="${escapeHtml(n.label)}: ${escapeHtml(formatCurrency(n.val, vr.currency))}"></button>`;
+              })
+              .join('')}
+          </div>
+        </div>
+        <div class="vrange-legend">
+          ${nodes
+            .map((n) => {
+              const isActive = n.key === activeKey;
+              return `
+                <button type="button" class="vrange-legend-btn${isActive ? ' is-active' : ''}" data-report-id="${escapeHtml(r.id)}" data-scenario="${escapeHtml(n.key)}" aria-pressed="${isActive}">
+                  <span class="vrange-legend-label">${escapeHtml(n.label)}</span>
+                  <span class="vrange-legend-price">${escapeHtml(formatCurrency(n.val, vr.currency))}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
   function buildReportCard(r) {
     const scenarioKey = r.defaultScenario || 'base';
     const sc = r.scenarios[scenarioKey];
     const scenarioKeys = Object.keys(r.scenarios || {});
     const upsideValueClass = sc.upsideTone === 'negative' ? 'kpi-value--negative' : 'kpi-value--positive';
+    const valuationRangeHtml = buildValuationRangeHtml(r, scenarioKey);
 
     const scenarioBarHtml =
       scenarioKeys.length > 1
         ? `
           <div class="scenario-bar" role="region" aria-label="Valuation scenario selector for ${escapeHtml(r.company)}">
-            <div class="scenario-bar-left">
-              <span class="scenario-label">Valuation Scenario</span>
-              <div class="scenario-tabs" role="tablist" aria-label="${escapeHtml(r.ticker)} scenarios">
-                ${scenarioKeys
-                  .map((key) => {
-                    const item = r.scenarios[key];
-                    const isActive = key === scenarioKey;
-                    return `<button type="button" role="tab" class="scenario-btn${isActive ? ' is-active' : ''}" data-report-id="${escapeHtml(r.id)}" data-scenario="${escapeHtml(key)}" aria-selected="${isActive}">${escapeHtml(item.label)}</button>`;
-                  })
-                  .join('')}
+            <div class="scenario-bar-top">
+              <div class="scenario-bar-left">
+                <span class="scenario-label">Valuation Scenario</span>
+                <div class="scenario-tabs" role="tablist" aria-label="${escapeHtml(r.ticker)} scenarios">
+                  ${scenarioKeys
+                    .map((key) => {
+                      const item = r.scenarios[key];
+                      const isActive = key === scenarioKey;
+                      return `<button type="button" role="tab" class="scenario-btn${isActive ? ' is-active' : ''}" data-report-id="${escapeHtml(r.id)}" data-scenario="${escapeHtml(key)}" aria-selected="${isActive}">${escapeHtml(item.label)}</button>`;
+                    })
+                    .join('')}
+                </div>
               </div>
+              <div class="scenario-note" data-field="scenario-note">${escapeHtml(sc.note)}</div>
             </div>
-            <div class="scenario-note" data-field="scenario-note">${escapeHtml(sc.note)}</div>
+            ${valuationRangeHtml}
           </div>
         `
         : '';
@@ -122,18 +379,19 @@
       )
       .join('');
 
+    reportGalleries[r.id] = [];
     const chartsHtml = (r.charts || [])
-      .map((c) => {
-        const galleryIdx = galleryItems.length;
-        galleryItems.push({
+      .map((c, idx) => {
+        reportGalleries[r.id].push({
           src: c.src,
           alt: c.alt,
           caption: c.caption,
-          title: `${r.company} (${r.ticker})`
+          title: `${r.company} (${r.ticker})`,
+          shortLabel: `Fig. ${idx + 1}`
         });
         return `
           <figure class="chart-box">
-            <button type="button" class="chart-trigger" data-gallery-index="${galleryIdx}" aria-label="Expand chart: ${escapeHtml(c.alt)}">
+            <button type="button" class="chart-trigger" data-report-id="${escapeHtml(r.id)}" data-chart-index="${idx}" aria-label="Expand chart: ${escapeHtml(c.alt)}">
               <img src="${escapeHtml(c.src)}" alt="${escapeHtml(c.alt)}" width="${c.width || 2160}" height="${c.height || 1080}" loading="lazy" />
               <span class="chart-zoom-hint">${ICONS.zoom}<span>Expand</span></span>
             </button>
@@ -217,12 +475,24 @@
 
   function renderAll() {
     const filtered = getFilteredReports();
-    galleryItems = [];
+    reportGalleries = {};
     renderFilters();
     renderCoverageTable(filtered);
+    renderPreviewCards(filtered);
+    applyViewMode(activeView);
     if (researchList) {
       researchList.innerHTML = filtered.map(buildReportCard).join('');
     }
+  }
+
+  function highlightReportCard(reportId) {
+    if (!reportId) return;
+    const card = document.querySelector(`.research-card[data-report-id="${reportId}"]`);
+    if (!card) return;
+    card.classList.add('is-highlighted');
+    window.setTimeout(() => {
+      card.classList.remove('is-highlighted');
+    }, 1600);
   }
 
   function switchScenario(reportId, scenarioKey) {
@@ -264,10 +534,27 @@
     // Update scenario driver note
     const noteEl = card.querySelector('[data-field="scenario-note"]');
     if (noteEl) noteEl.textContent = sc.note;
+
+    // Update Valuation Range Bar (mini football field)
+    const rangeBox = card.querySelector('[data-field="valuation-range"]');
+    if (rangeBox) {
+      rangeBox.setAttribute('data-active-tone', sc.pillTone || 'buy');
+      const vr = parseValuationRange(report);
+      const activeReadout = rangeBox.querySelector('[data-field="vrange-active"]');
+      if (activeReadout && vr && Number.isFinite(vr[scenarioKey])) {
+        activeReadout.textContent = `${sc.label}: ${formatCurrency(vr[scenarioKey], vr.currency)}`;
+      }
+      rangeBox.querySelectorAll('.vrange-node, .vrange-legend-btn').forEach((el) => {
+        const isSelected = el.dataset.scenario === scenarioKey;
+        el.classList.toggle('is-active', isSelected);
+        el.setAttribute('aria-pressed', String(isSelected));
+      });
+    }
   }
 
   // Lightbox controller (native <dialog>)
   const dialog = document.getElementById('chart-lightbox');
+  const lbStage = document.getElementById('lightbox-stage');
   const lbImg = document.getElementById('lightbox-img');
   const lbTitle = document.getElementById('lightbox-title');
   const lbCaption = document.getElementById('lightbox-caption');
@@ -275,24 +562,139 @@
   const lbPrev = document.getElementById('lightbox-prev');
   const lbNext = document.getElementById('lightbox-next');
   const lbClose = document.getElementById('lightbox-close');
+  const lbZoomOut = document.getElementById('lightbox-zoom-out');
+  const lbZoomLevel = document.getElementById('lightbox-zoom-level');
+  const lbZoomIn = document.getElementById('lightbox-zoom-in');
+  const lbDownload = document.getElementById('lightbox-download');
+  const lbThumbs = document.getElementById('lightbox-thumbs');
+
+  function getFilename(src) {
+    const clean = String(src || '').split('?')[0].split('#')[0];
+    const parts = clean.split('/');
+    return parts[parts.length - 1] || 'chart.png';
+  }
+
+  function updateZoomUi() {
+    if (lbZoomLevel) lbZoomLevel.textContent = `${zoomLevel}%`;
+    if (lbZoomOut) lbZoomOut.disabled = zoomLevel <= ZOOM_MIN;
+    if (lbZoomIn) lbZoomIn.disabled = zoomLevel >= ZOOM_MAX;
+  }
+
+  function applyZoom(targetZoom) {
+    const clamped = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(targetZoom)));
+
+    // Capture fitted display width while at 100% before zooming in
+    if (zoomLevel === 100 && clamped > 100 && lbImg) {
+      const rect = lbImg.getBoundingClientRect();
+      baseFitWidth = rect.width > 40 ? rect.width : (lbImg.naturalWidth || 960);
+    }
+
+    zoomLevel = clamped;
+    const isZoomed = zoomLevel > 100;
+
+    if (lbStage) lbStage.classList.toggle('is-zoomed', isZoomed);
+    if (lbImg) {
+      lbImg.classList.toggle('is-zoomed', isZoomed);
+      if (isZoomed) {
+        const refWidth = baseFitWidth > 40 ? baseFitWidth : (lbStage ? Math.max(320, lbStage.clientWidth - 48) : 900);
+        const scaledWidth = Math.round(refWidth * (zoomLevel / 100));
+        lbImg.style.width = `${scaledWidth}px`;
+        lbImg.style.height = 'auto';
+      } else {
+        lbImg.style.width = '';
+        lbImg.style.height = '';
+      }
+    }
+
+    if (lbStage) {
+      if (isZoomed) {
+        window.requestAnimationFrame(() => {
+          const maxLeft = Math.max(0, lbStage.scrollWidth - lbStage.clientWidth);
+          const maxTop = Math.max(0, lbStage.scrollHeight - lbStage.clientHeight);
+          lbStage.scrollLeft = Math.round(maxLeft / 2);
+          lbStage.scrollTop = Math.round(maxTop / 2);
+        });
+      } else {
+        lbStage.scrollLeft = 0;
+        lbStage.scrollTop = 0;
+      }
+    }
+
+    updateZoomUi();
+  }
+
+  function cycleZoom() {
+    const next = ZOOM_CYCLE.find((level) => level > zoomLevel);
+    applyZoom(next || ZOOM_CYCLE[0]);
+  }
+
+  let renderedThumbsGalleryRef = null;
+
+  function renderLightboxThumbs() {
+    if (!lbThumbs) return;
+    if (activeGallery.length <= 1) {
+      lbThumbs.hidden = true;
+      lbThumbs.innerHTML = '';
+      renderedThumbsGalleryRef = null;
+      return;
+    }
+
+    lbThumbs.hidden = false;
+    if (renderedThumbsGalleryRef !== activeGallery) {
+      lbThumbs.innerHTML = activeGallery
+        .map((item, idx) => {
+          const isActive = idx === activeGalleryIndex;
+          return `
+            <button type="button" role="tab" class="lightbox-thumb${isActive ? ' is-active' : ''}" data-thumb-index="${idx}" aria-selected="${isActive}" aria-label="View ${escapeHtml(item.shortLabel || `Figure ${idx + 1}`)}: ${escapeHtml(item.alt)}">
+              <img src="${escapeHtml(item.src)}" alt="" loading="lazy" />
+              <span class="lightbox-thumb-label">${escapeHtml(item.shortLabel || `Fig. ${idx + 1}`)}</span>
+            </button>
+          `;
+        })
+        .join('');
+      renderedThumbsGalleryRef = activeGallery;
+    } else {
+      lbThumbs.querySelectorAll('.lightbox-thumb').forEach((btn, idx) => {
+        const isActive = idx === activeGalleryIndex;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+    }
+
+    const activeThumb = lbThumbs.querySelector('.lightbox-thumb.is-active');
+    if (activeThumb && typeof activeThumb.scrollIntoView === 'function') {
+      activeThumb.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    }
+  }
 
   function updateLightboxView() {
-    if (!galleryItems.length || !lbImg) return;
-    const item = galleryItems[activeGalleryIndex];
+    if (!activeGallery.length || !lbImg) return;
+    const item = activeGallery[activeGalleryIndex];
+    baseFitWidth = 0;
+    applyZoom(100);
+
     lbImg.src = item.src;
     lbImg.alt = item.alt;
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCaption) lbCaption.textContent = item.caption;
-    if (lbCounter) lbCounter.textContent = `${activeGalleryIndex + 1} / ${galleryItems.length}`;
+    if (lbCounter) lbCounter.textContent = `${activeGalleryIndex + 1} / ${activeGallery.length}`;
+    if (lbDownload) {
+      lbDownload.href = item.src;
+      lbDownload.setAttribute('download', getFilename(item.src));
+    }
 
-    const showNav = galleryItems.length > 1;
+    const showNav = activeGallery.length > 1;
     if (lbPrev) lbPrev.hidden = !showNav;
     if (lbNext) lbNext.hidden = !showNav;
+
+    renderLightboxThumbs();
   }
 
-  function openLightbox(index, triggerEl) {
-    if (!dialog || !galleryItems.length) return;
-    activeGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+  function openLightbox(reportId, chartIndex, triggerEl) {
+    const items = reportGalleries[reportId];
+    if (!dialog || !Array.isArray(items) || !items.length) return;
+    activeGallery = items;
+    activeGalleryIndex = (chartIndex + activeGallery.length) % activeGallery.length;
     lastTriggerEl = triggerEl || document.activeElement;
     updateLightboxView();
     if (typeof dialog.showModal === 'function') {
@@ -305,6 +707,7 @@
 
   function closeLightbox() {
     if (!dialog) return;
+    applyZoom(100);
     if (typeof dialog.close === 'function' && dialog.open) {
       dialog.close();
     } else {
@@ -316,12 +719,12 @@
   }
 
   function stepLightbox(delta) {
-    if (galleryItems.length <= 1) return;
-    activeGalleryIndex = (activeGalleryIndex + delta + galleryItems.length) % galleryItems.length;
+    if (activeGallery.length <= 1) return;
+    activeGalleryIndex = (activeGalleryIndex + delta + activeGallery.length) % activeGallery.length;
     updateLightboxView();
   }
 
-  // Event delegation
+  // Event delegation: Coverage Filters & View Toggle
   if (filterGroup) {
     filterGroup.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-pill');
@@ -331,25 +734,103 @@
     });
   }
 
+  if (viewToggle) {
+    viewToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('.view-toggle-btn');
+      if (!btn || !btn.dataset.view) return;
+      applyViewMode(btn.dataset.view);
+    });
+  }
+
+  // Highlight destination card when jumping from Table or Preview Cards
+  const coveragePanel = document.querySelector('.coverage-panel');
+  if (coveragePanel) {
+    coveragePanel.addEventListener('click', (e) => {
+      const jumpLink = e.target.closest('[data-jump-report]');
+      if (!jumpLink) return;
+      highlightReportCard(jumpLink.dataset.jumpReport);
+    });
+  }
+
+  // Event delegation: Scenario Switcher, Valuation Range Nodes & Chart Triggers
   if (researchList) {
     researchList.addEventListener('click', (e) => {
-      const scenarioBtn = e.target.closest('.scenario-btn');
-      if (scenarioBtn) {
-        switchScenario(scenarioBtn.dataset.reportId, scenarioBtn.dataset.scenario);
+      const scenarioTrigger = e.target.closest('.scenario-btn, .vrange-node, .vrange-legend-btn');
+      if (scenarioTrigger) {
+        switchScenario(scenarioTrigger.dataset.reportId, scenarioTrigger.dataset.scenario);
         return;
       }
 
       const chartBtn = e.target.closest('.chart-trigger');
       if (chartBtn) {
-        const idx = parseInt(chartBtn.dataset.galleryIndex, 10);
-        if (!Number.isNaN(idx)) openLightbox(idx, chartBtn);
+        const idx = parseInt(chartBtn.dataset.chartIndex, 10);
+        if (!Number.isNaN(idx) && chartBtn.dataset.reportId) {
+          openLightbox(chartBtn.dataset.reportId, idx, chartBtn);
+        }
       }
     });
   }
 
+  // Lightbox controls
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
   if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
   if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+  if (lbZoomOut) lbZoomOut.addEventListener('click', () => applyZoom(zoomLevel - ZOOM_STEP));
+  if (lbZoomIn) lbZoomIn.addEventListener('click', () => applyZoom(zoomLevel + ZOOM_STEP));
+  if (lbZoomLevel) lbZoomLevel.addEventListener('click', cycleZoom);
+
+  if (lbImg) {
+    lbImg.addEventListener('click', () => {
+      applyZoom(zoomLevel > 100 ? 100 : ZOOM_CLICK_TARGET);
+    });
+  }
+
+  if (lbThumbs) {
+    lbThumbs.addEventListener('click', (e) => {
+      const thumb = e.target.closest('.lightbox-thumb');
+      if (!thumb) return;
+      const idx = parseInt(thumb.dataset.thumbIndex, 10);
+      if (!Number.isNaN(idx) && idx !== activeGalleryIndex) {
+        activeGalleryIndex = idx;
+        updateLightboxView();
+      }
+    });
+  }
+
+  // Touch swipe navigation on mobile when at 100% zoom
+  if (lbStage) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchActive = false;
+
+    lbStage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (zoomLevel > 100 || activeGallery.length <= 1 || e.touches.length !== 1) {
+          touchActive = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchActive = true;
+      },
+      { passive: true }
+    );
+
+    lbStage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!touchActive || zoomLevel > 100 || !e.changedTouches.length) return;
+        touchActive = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   if (dialog) {
     // Clicking backdrop closes modal
@@ -357,17 +838,28 @@
       if (e.target === dialog) closeLightbox();
     });
 
-    dialog.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
+      if (!dialog.open) return;
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         stepLightbox(-1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepLightbox(1);
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        applyZoom(zoomLevel + ZOOM_STEP);
+      } else if (e.key === '-' || e.key === '_') {
+        e.preventDefault();
+        applyZoom(zoomLevel - ZOOM_STEP);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        applyZoom(100);
       }
     });
 
     dialog.addEventListener('close', () => {
+      applyZoom(100);
       if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
         lastTriggerEl.focus();
       }
