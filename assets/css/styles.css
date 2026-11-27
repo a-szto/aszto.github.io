@@ -1791,6 +1791,162 @@ section {
 }
 
 /* ==========================================================================
+   Quantitative & Data Projects Section
+   ========================================================================== */
+
+.projects-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.projects-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--slate-accent);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.project-card:only-child {
+  grid-column: 1 / -1;
+}
+
+.project-top {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 1.4rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-title-block {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.project-category {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-accent);
+  margin-bottom: 0.28rem;
+}
+
+.project-title-block h3 {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.22rem;
+  color: var(--navy-dark);
+  line-height: 1.32;
+  margin-bottom: 0.28rem;
+}
+
+.project-subtitle {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.project-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border);
+  background: #F8FAFC;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-metric-item {
+  padding: 0.9rem 1.25rem;
+  border-right: 1px solid var(--border);
+}
+
+.project-metric-item:last-child {
+  border-right: none;
+}
+
+.project-metric-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  line-height: 1.3;
+  margin-top: 0.15rem;
+}
+
+.project-body {
+  padding: 1.5rem 1.75rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  flex: 1;
+}
+
+.project-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+/* Single flagship project uses a balanced 2-column institutional layout on desktop */
+.project-card:only-child .project-content-grid {
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 2rem;
+}
+
+.project-summary h4,
+.project-highlights h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy-dark);
+  margin-bottom: 0.6rem;
+}
+
+.project-summary p {
+  font-size: 0.94rem;
+  color: var(--text-main);
+  line-height: 1.68;
+}
+
+.project-actions {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==========================================================================
    About & Skills Section
    ========================================================================== */
 
@@ -1846,10 +2002,11 @@ section {
 }
 
 .skills-card {
-  background: var(--bg-page);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
+  box-shadow: var(--shadow);
 }
 
 .skill-group {
@@ -1943,7 +2100,9 @@ footer {
   .thesis-grid,
   .charts-grid,
   .two-col,
-  .preview-cards-grid {
+  .preview-cards-grid,
+  .projects-grid,
+  .project-card:only-child .project-content-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1952,7 +2111,9 @@ footer {
   }
 
   .research-top,
-  .research-body {
+  .research-body,
+  .project-top,
+  .project-body {
     padding: 1.4rem 1.5rem;
   }
 
@@ -2017,8 +2178,24 @@ footer {
   }
 
   .research-top,
-  .research-body {
+  .research-body,
+  .project-top,
+  .project-body {
     padding: 1.2rem 1.15rem;
+  }
+
+  .project-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .project-metric-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1.15rem;
+  }
+
+  .project-metric-item:last-child {
+    border-bottom: none;
   }
 
   .rating-pill {
@@ -2225,13 +2402,16 @@ footer {
 
   .coverage-panel,
   .research-card,
+  .project-card,
   .skills-card {
     box-shadow: none;
     border: 1px solid #CBD5E1;
   }
 
   .research-card,
+  .project-card,
   .kpi-strip,
+  .project-metrics,
   .chart-box,
   .skills-card,
   .contact-box {

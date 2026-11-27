@@ -11,6 +11,7 @@
   'use strict';
 
   const reports = Array.isArray(window.PORTFOLIO_REPORTS) ? window.PORTFOLIO_REPORTS : [];
+  const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
   const coverageBody = document.getElementById('coverage-table-body');
   const coverageTableWrap = document.getElementById('coverage-table-wrap');
   const coverageCardsWrap = document.getElementById('coverage-cards-wrap');
@@ -18,15 +19,20 @@
   const filterGroup = document.getElementById('coverage-filters');
   const viewToggle = document.getElementById('coverage-view-toggle');
   const researchList = document.getElementById('research-list');
+  const projectsFilters = document.getElementById('projects-filters');
+  const projectsGrid = document.getElementById('projects-grid');
 
   // Inline SVG icons (clean, crisp 16x16 institutional strokes)
   const ICONS = {
     pdf: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
     excel: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
-    zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
+    zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>',
+    github: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>',
+    external: '<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
   };
 
   let activeFilter = 'ALL';
+  let activeProjectCategory = 'ALL';
   let activeView = 'table';
   let reportGalleries = {};
   let activeGallery = [];
@@ -866,6 +872,141 @@
     });
   }
 
+  // Quantitative & Data Projects Renderer
+  function getFilteredProjects() {
+    if (activeProjectCategory === 'ALL') return projects;
+    return projects.filter((p) => p.category === activeProjectCategory);
+  }
+
+  function renderProjectFilters() {
+    if (!projectsFilters) return;
+    const categories = [];
+    projects.forEach((p) => {
+      if (p.category && !categories.includes(p.category)) {
+        categories.push(p.category);
+      }
+    });
+
+    const options = ['ALL', ...categories];
+    projectsFilters.innerHTML = options
+      .map((opt) => {
+        const label = opt === 'ALL' ? `All (${projects.length})` : opt;
+        const activeClass = activeProjectCategory === opt ? ' is-active' : '';
+        return `<button type="button" class="filter-pill${activeClass}" data-project-category="${escapeHtml(opt)}" aria-pressed="${activeProjectCategory === opt}">${escapeHtml(label)}</button>`;
+      })
+      .join('');
+  }
+
+  function buildProjectCard(p) {
+    const metricsHtml =
+      Array.isArray(p.metrics) && p.metrics.length
+        ? `
+          <div class="project-metrics">
+            ${p.metrics
+              .map(
+                (m) => `
+                  <div class="project-metric-item">
+                    <div class="kpi-label">${escapeHtml(m.label)}</div>
+                    <div class="project-metric-value">${escapeHtml(m.value)}</div>
+                    ${m.sub ? `<div class="kpi-sub">${escapeHtml(m.sub)}</div>` : ''}
+                  </div>
+                `
+              )
+              .join('')}
+          </div>
+        `
+        : '';
+
+    const highlightsHtml =
+      Array.isArray(p.highlights) && p.highlights.length
+        ? `
+          <div class="project-highlights">
+            <h4>${escapeHtml(p.highlightsHeading || 'Key Highlights')}</h4>
+            <ul class="thesis-list">
+              ${p.highlights
+                .map((h) => `<li><strong>${escapeHtml(h.lead)}</strong> ${escapeHtml(h.text)}</li>`)
+                .join('')}
+            </ul>
+          </div>
+        `
+        : '';
+
+    const repoBtn =
+      p.links && p.links.repo
+        ? `<a href="${escapeHtml(p.links.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy">${ICONS.github}<span>${escapeHtml(p.links.repoLabel || 'View Repository (GitHub)')}</span></a>`
+        : '';
+
+    const docsBtn =
+      p.links && p.links.docs
+        ? `<a href="${escapeHtml(p.links.docs)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy">${ICONS.external}<span>${escapeHtml(p.links.docsLabel || 'View Documentation')}</span></a>`
+        : '';
+
+    const demoBtn =
+      p.links && p.links.demo
+        ? `<a href="${escapeHtml(p.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-navy">${ICONS.external}<span>${escapeHtml(p.links.demoLabel || 'Live Demo')}</span></a>`
+        : '';
+
+    const badgeHtml = p.badge
+      ? `<div class="rating-pill rating-pill--${escapeHtml(p.badgeTone || 'buy')}">${escapeHtml(p.badge)}</div>`
+      : '';
+
+    const metaParts = [p.category, p.date].filter(Boolean).map(escapeHtml).join(' &nbsp;&bull;&nbsp; ');
+
+    return `
+      <article class="project-card" id="project-${escapeHtml(p.id)}" data-project-id="${escapeHtml(p.id)}">
+        <div class="project-top">
+          <div class="project-title-block">
+            ${metaParts ? `<div class="project-category">${metaParts}</div>` : ''}
+            <h3>${escapeHtml(p.title)}</h3>
+            ${p.subtitle ? `<div class="project-subtitle">${escapeHtml(p.subtitle)}</div>` : ''}
+          </div>
+          ${badgeHtml}
+        </div>
+        ${metricsHtml}
+        <div class="project-body">
+          <div class="project-content-grid">
+            <div class="project-summary">
+              <h4>Project Overview</h4>
+              <p>${escapeHtml(p.summary)}</p>
+            </div>
+            ${highlightsHtml}
+          </div>
+          <div class="project-actions">
+            <div class="btn-group">
+              ${repoBtn}
+              ${docsBtn}
+              ${demoBtn}
+            </div>
+            <div class="tool-tags">
+              ${(p.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderProjects() {
+    if (!projectsGrid) return;
+    renderProjectFilters();
+    const filtered = getFilteredProjects();
+    if (!filtered.length) {
+      projectsGrid.innerHTML = '<div class="preview-empty">No projects match this category filter yet.</div>';
+      return;
+    }
+    projectsGrid.innerHTML = filtered.map(buildProjectCard).join('');
+  }
+
+  if (projectsFilters) {
+    projectsFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn || !btn.dataset.projectCategory) return;
+      activeProjectCategory = btn.dataset.projectCategory;
+      renderProjects();
+    });
+  }
+
   // Initial synchronous render
   renderAll();
+  renderProjects();
 })();

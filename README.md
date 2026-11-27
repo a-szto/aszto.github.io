@@ -12,6 +12,12 @@ Independent North American equity research initiation reports, segment-level DCF
 | **Aritzia Inc.** | TSX: ATZ | **HOLD** | C$144.06 CAD (US$101.49) | -3.2% (vs. Spot) | [PDF Report](reports/atz-2026/Aritzia_ATZ_Equity_Research_Report_2026.pdf) · [6-Tab Retail DCF](reports/atz-2026/Aritzia_ATZ_DCF_Model_2026.xlsx) |
 | **Cameco Corporation** | TSX: CCO \| NYSE: CCJ | **BUY** | C$103.91 CAD (US$72.45) | +24.9% (vs. Nov 20) | [PDF Report](reports/cco-2026/Cameco_CCO_Equity_Research_Report_2026.pdf) · [6-Tab SOTP / DCF](reports/cco-2026/Cameco_CCO_DCF_Model_2026.xlsx) |
 
+## Quantitative & Data Projects
+
+| Project | Category | Highlight | Repository |
+| :--- | :--- | :--- | :--- |
+| **Systematic News-Driven Market-Making & ETF Arbitrage Engine** | Quantitative Trading | **1st Place** · MGFD60 RIT PD3 | [a-szto/rit-etf-arb-engine](https://github.com/a-szto/rit-etf-arb-engine) |
+
 ## Repository Structure
 
 ```text
@@ -41,8 +47,9 @@ Independent North American equity research initiation reports, segment-level DCF
     ├── css/
     │   └── styles.css                          # Institutional navy/slate stylesheet
     └── js/
-        ├── reports.js                          # Structured coverage data (single source of truth)
-        └── main.js                             # Coverage table, filters, scenario switcher & lightbox
+        ├── reports.js                          # Structured equity research data (single source of truth)
+        ├── projects.js                         # Structured quantitative, data & coding projects data
+        └── main.js                             # Coverage table, filters, projects grid, scenarios & lightbox
 ```
 
 ## Adding Future TSX / NYSE Initiation Reports
@@ -50,3 +57,8 @@ Independent North American equity research initiation reports, segment-level DCF
 1. Place new report files (PDF, Excel model, high-res PNG charts) in a new folder such as `reports/<ticker>-<year>/`.
 2. Add a new report object to the top of `PORTFOLIO_REPORTS` in `assets/js/reports.js`.
 3. The Coverage Universe table, exchange filter pills (`TSX` / `NYSE`), Bull/Base/Bear scenario controls, and click-to-zoom chart lightbox update automatically.
+
+## Adding Future Quantitative, Data & Coding Projects
+
+1. Prepend a new project object to `PORTFOLIO_PROJECTS` in `assets/js/projects.js`.
+2. Category filter pills (e.g., `Quantitative Trading`, `Data Analytics`, `Python & SQL`) and the responsive project cards grid update automatically.

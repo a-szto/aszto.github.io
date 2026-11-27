@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261126-4" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261126-5" />
 </head>
 <body>
 
@@ -46,6 +46,7 @@
       </a>
       <nav aria-label="Primary navigation">
         <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://www.linkedin.com/in/a-szto/" target="_blank" rel="noopener noreferrer" class="nav-cta">LinkedIn</a>
@@ -199,8 +200,53 @@
       </div>
     </section>
 
+    <!-- Quantitative & Data Projects Section -->
+    <section id="projects" class="alt-bg">
+      <div class="container">
+        <div class="section-header projects-section-header">
+          <div>
+            <div class="section-kicker">Quantitative &amp; Technical Builds</div>
+            <h2 class="section-title">Quantitative &amp; Data Projects</h2>
+            <p class="section-desc">
+              Algorithmic trading systems, market-microstructure models, and data-engineering projects built in Python and SQL.
+            </p>
+          </div>
+          <div class="projects-toolbar">
+            <div class="filter-group" id="projects-filters" role="group" aria-label="Filter projects by category"></div>
+          </div>
+        </div>
+
+        <!-- Rendered Quantitative & Data Project Cards -->
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <!-- Graceful fallback if JavaScript is disabled -->
+        <noscript>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-top">
+                <div class="project-title-block">
+                  <div class="project-category">Quantitative Trading &bull; MGFD60 (UTSC)</div>
+                  <h3>Systematic News-Driven Market-Making &amp; ETF Arbitrage Engine</h3>
+                  <div class="project-subtitle">Rotman Interactive Trader (PD3) &bull; Python REST Execution Engine</div>
+                </div>
+                <div class="rating-pill rating-pill--buy">1st Place &bull; MGFD60</div>
+              </div>
+              <div class="project-body">
+                <p>Production-refactored Python execution engine based on the 1st-place strategy from UTSC&rsquo;s MGFD60 competition, combining (300 - t) / 50 interval intersection, synthetic ETF = UB + GEM parity, diff-based cancel/replace, and live inventory risk controls.</p>
+                <div class="project-actions">
+                  <div class="btn-group">
+                    <a href="https://github.com/a-szto/rit-etf-arb-engine" target="_blank" rel="noopener noreferrer" class="btn btn-navy">View Repository (GitHub)</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
     <!-- About & Skills Section -->
-    <section id="about" class="alt-bg">
+    <section id="about">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">Background &amp; Capabilities</div>
@@ -261,7 +307,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
+    <section id="contact" class="alt-bg">
       <div class="container">
         <div class="contact-box">
           <div>
@@ -325,7 +371,8 @@
     </div>
   </dialog>
 
-  <script src="assets/js/reports.js?v=20261126-4"></script>
-  <script src="assets/js/main.js?v=20261126-4"></script>
+  <script src="assets/js/reports.js?v=20261126-5"></script>
+  <script src="assets/js/projects.js?v=20261126-5"></script>
+  <script src="assets/js/main.js?v=20261126-5"></script>
 </body>
 </html>
