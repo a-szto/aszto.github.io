@@ -12,11 +12,12 @@ Independent North American equity research initiation reports, segment-level DCF
 | **Aritzia Inc.** | TSX: ATZ | **HOLD** | C$142.61 CAD (US$100.03) | -8.5% (vs. Nov 12) | [PDF Report](reports/atz-2026/Aritzia_ATZ_Equity_Research_Report_2026.pdf) · [6-Tab Retail DCF](reports/atz-2026/Aritzia_ATZ_DCF_Model_2026.xlsx) |
 | **Cameco Corporation** | TSX: CCO \| NYSE: CCJ | **BUY** | C$103.91 CAD (US$72.45) | +24.9% (vs. Nov 20) | [PDF Report](reports/cco-2026/Cameco_CCO_Equity_Research_Report_2026.pdf) · [6-Tab SOTP / DCF](reports/cco-2026/Cameco_CCO_DCF_Model_2026.xlsx) |
 
-## Quantitative & Data Projects
+## Quantitative, Data & Academic Projects
 
-| Project | Category | Highlight | Repository |
+| Project | Category | Highlight | Deliverable |
 | :--- | :--- | :--- | :--- |
 | **Systematic News-Driven Market-Making & ETF Arbitrage Engine** | Quantitative Trading | **1st Place** · MGFD60 RIT PD3 | [a-szto/rit-etf-arb-engine](https://github.com/a-szto/rit-etf-arb-engine) |
+| **International Corporate Expansion Consulting: Starbucks Corp. (SBUX) in China** | Academic Finance | **MGFC50** · CIRP & FX Hedging | [Consulting Report (PDF)](projects/mgfc50-starbucks-china/Starbucks_SBUX_China_Expansion_MGFC50.pdf) |
 
 ## Repository Structure
 
@@ -40,6 +41,9 @@ Independent North American equity research initiation reports, segment-level DCF
 │       ├── Cameco_CCO_DCF_Model_2026.xlsx
 │       ├── chart_segment_ebitda.png
 │       └── chart_valuation_sensitivity.png
+├── projects/
+│   └── mgfc50-starbucks-china/
+│       └── Starbucks_SBUX_China_Expansion_MGFC50.pdf
 └── assets/
     ├── branding/
     │   ├── favicon.svg                         # Custom "AS" institutional monogram favicon
@@ -48,7 +52,7 @@ Independent North American equity research initiation reports, segment-level DCF
     │   └── styles.css                          # Institutional navy/slate stylesheet
     └── js/
         ├── reports.js                          # Structured equity research data (single source of truth)
-        ├── projects.js                         # Structured quantitative, data & coding projects data
+        ├── projects.js                         # Structured quantitative, data & academic projects data
         └── main.js                             # Coverage table, filters, projects grid, scenarios & lightbox
 ```
 
@@ -58,7 +62,8 @@ Independent North American equity research initiation reports, segment-level DCF
 2. Add a new report object to the top of `PORTFOLIO_REPORTS` in `assets/js/reports.js`.
 3. The Coverage Universe table, exchange filter pills (`TSX` / `NYSE`), Bull/Base/Bear scenario controls, and click-to-zoom chart lightbox update automatically.
 
-## Adding Future Quantitative, Data & Coding Projects
+## Adding Future Quantitative, Data & Academic Projects
 
-1. Prepend a new project object to `PORTFOLIO_PROJECTS` in `assets/js/projects.js`.
-2. Category filter pills (e.g., `Quantitative Trading`, `Data Analytics`, `Python & SQL`) and the responsive project cards grid update automatically.
+1. Place local deliverables (PDFs, Excel workbooks, decks) in `projects/<project-slug>/` or link to a GitHub repository.
+2. Add a project object to `PORTFOLIO_PROJECTS` in `assets/js/projects.js` using a consistent category (e.g., `Quantitative Trading`, `Academic Finance`, `Data Analytics`, `Python & SQL`).
+3. Category filter pills and the responsive 2-column project cards grid update automatically.

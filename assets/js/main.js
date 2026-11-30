@@ -931,9 +931,20 @@
         `
         : '';
 
-    const repoBtn =
-      p.links && p.links.repo
-        ? `<a href="${escapeHtml(p.links.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy">${ICONS.github}<span>${escapeHtml(p.links.repoLabel || 'View Repository (GitHub)')}</span></a>`
+    const hasRepo = Boolean(p.links && p.links.repo);
+
+    const repoBtn = hasRepo
+      ? `<a href="${escapeHtml(p.links.repo)}" target="_blank" rel="noopener noreferrer" class="btn btn-navy">${ICONS.github}<span>${escapeHtml(p.links.repoLabel || 'View Repository (GitHub)')}</span></a>`
+      : '';
+
+    const pdfBtn =
+      p.links && p.links.pdf
+        ? `<a href="${escapeHtml(p.links.pdf)}" target="_blank" rel="noopener noreferrer" class="btn ${hasRepo ? 'btn-outline-navy' : 'btn-navy'}">${ICONS.pdf}<span>${escapeHtml(p.links.pdfLabel || 'Read Report (PDF)')}</span></a>`
+        : '';
+
+    const modelBtn =
+      p.links && p.links.model
+        ? `<a href="${escapeHtml(p.links.model)}" download class="btn btn-outline-navy">${ICONS.excel}<span>${escapeHtml(p.links.modelLabel || 'Download Model (.xlsx)')}</span></a>`
         : '';
 
     const docsBtn =
@@ -974,6 +985,8 @@
           <div class="project-actions">
             <div class="btn-group">
               ${repoBtn}
+              ${pdfBtn}
+              ${modelBtn}
               ${docsBtn}
               ${demoBtn}
             </div>
